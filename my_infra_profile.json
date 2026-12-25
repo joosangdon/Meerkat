@@ -1,0 +1,22 @@
+{
+  "owner": "1인 보안 담당자 (Meerkat 사용자)",
+  "environment": "Production Single-Node Linux Server",
+  "tech_stack": [
+    { "name": "Python", "version": "3.13.0" },
+    { "name": "Flask", "version": "3.0.3" },
+    { "name": "SQLite", "version": "3.45.0" },
+    { "name": "Docker", "version": "27.1.1" },
+    { "name": "Ubuntu", "version": "24.04 LTS" },
+    { "name": "AWS EC2", "version": "t3.medium" }
+  ],
+  "active_containers": ["meerkat-web-api", "nginx-reverse-proxy"],
+  "exposed_ports": [22, 80, 443],
+  "security_policy": {
+    "auto_report_min_cvss": 7.0,
+    "ignore_unmatched_stack": true,
+    "require_human_approval_for": [
+      "block_firewall_ip",
+      "isolate_docker_container"
+    ]
+  }
+}

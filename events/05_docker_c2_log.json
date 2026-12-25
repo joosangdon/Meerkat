@@ -1,0 +1,12 @@
+{
+  "event_id": "EVT-2026-005",
+  "timestamp": "2026-12-11T10:30:00+09:00",
+  "source": "CONTAINER_EDR_SENSOR",
+  "event_type": "security_alert",
+  "alert_category": "suspicious_outbound_c2",
+  "container_name": "meerkat-web-api",
+  "destination_ip": "45.133.1.99",
+  "destination_port": 4444,
+  "process_name": "/tmp/.hidden_beacon",
+  "description": "운영 컨테이너(meerkat-web-api) 내부의 비인가 바이너리가 알려진 C2 서버(45.133.1.99:4444)로 주기적 비콘 통신을 시도함."
+}

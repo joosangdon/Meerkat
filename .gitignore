@@ -1,0 +1,18 @@
+# 가상환경 및 API 키 (절대 업로드 금지)
+.venv/
+.env
+
+# 파이썬 및 테스트 캐시
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# 실행할 때마다 바뀌는 로컬 산출물
+# (면접관에게 보여줄 공식 로그 1세트만 나중에 docs/sample_outputs/에 별도 보관)
+/reports/
+/traces/
+/state_ledger.json
+
+# OS 임시 파일
+.DS_Store
+Thumbs.db

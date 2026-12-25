@@ -1,0 +1,13 @@
+{
+  "event_id": "EVT-2026-002",
+  "timestamp": "2026-12-11T09:15:00+09:00",
+  "source": "GHSA_SECURITY_ADVISORY",
+  "event_type": "cve_advisory",
+  "cve_id": "CVE-2026-42019",
+  "affected_software": "Flask",
+  "affected_versions": "< 3.1.0",
+  "cvss_score": 8.2,
+  "title": "Flask 세션 쿠키 서명 검증 우회 및 권한 상승 취약점",
+  "description": "특정 프록시 헤더 조합 시 세션 서명 검증 로직이 우회되어 타 사용자 세션 탈취 위험이 존재합니다.",
+  "remediation": "Flask 3.1.0 이상 버전으로 패키지 업그레이드 (pip install --upgrade Flask>=3.1.0)"
+}

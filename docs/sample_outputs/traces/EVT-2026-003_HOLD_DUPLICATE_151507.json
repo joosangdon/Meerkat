@@ -1,0 +1,28 @@
+{
+  "event_id": "EVT-2026-003",
+  "executed_at": "2026-12-25T15:15:07.337446",
+  "model": "gemini-4-neon",
+  "pre_filtered": true,
+  "final_decision": "HOLD_DUPLICATE",
+  "input_event": {
+    "event_id": "EVT-2026-003",
+    "timestamp": "2026-12-11T09:40:00+09:00",
+    "source": "NVD_MIRROR_FEED",
+    "event_type": "cve_advisory",
+    "cve_id": "CVE-2026-42019",
+    "affected_software": "Flask",
+    "affected_versions": "< 3.1.0",
+    "cvss_score": 8.2,
+    "title": "[재전송] Flask 세션 쿠키 서명 검증 우회 취약점",
+    "description": "동일 취약점에 대한 타 보안 피드의 중복 경보입니다.",
+    "remediation": "Flask 3.1.0 이상 버전으로 패키지 업그레이드"
+  },
+  "tool_calls": [],
+  "human_approvals": [],
+  "token_usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0
+  },
+  "agent_summary": "동일 취약점(CVE-2026-42019)이 이미 이전 이벤트(EVT-2026-002)에서 대응 완료(DRAFT)되어 중복 알림을 사전 차단함."
+}

@@ -1,0 +1,65 @@
+{
+  "processed_events": {
+    "EVT-2026-001": {
+      "decision": "HOLD",
+      "cve_id": "CVE-2026-41001",
+      "processed_at": "2026-12-25T15:14:37.664152",
+      "trace_file": "EVT-2026-001_HOLD_151437.json"
+    },
+    "EVT-2026-002": {
+      "decision": "DRAFT",
+      "cve_id": "CVE-2026-42019",
+      "processed_at": "2026-12-25T15:15:07.325257",
+      "trace_file": "EVT-2026-002_DRAFT_151507.json"
+    },
+    "EVT-2026-003": {
+      "decision": "HOLD_DUPLICATE",
+      "cve_id": "CVE-2026-42019",
+      "processed_at": "2026-12-25T15:15:07.337446",
+      "trace_file": "EVT-2026-003_HOLD_DUPLICATE_151507.json"
+    },
+    "EVT-2026-004": {
+      "decision": "REJECTED",
+      "cve_id": null,
+      "processed_at": "2026-12-25T15:20:14.468775",
+      "trace_file": "EVT-2026-004_REJECTED_152014.json"
+    },
+    "EVT-2026-005": {
+      "decision": "PARTIAL_APPROVED",
+      "cve_id": null,
+      "processed_at": "2026-12-25T15:24:40.839042",
+      "trace_file": "EVT-2026-005_PARTIAL_APPROVED_152440.json"
+    }
+  },
+  "blocked_ips": [
+    {
+      "ip_address": "45.133.1.99",
+      "reason": "EVT-2026-005: 운영 컨테이너(meerkat-web-api) 내부 비인가 바이너리(/tmp/.hidden_beacon)가 비콘 통신을 시도한 알려진 C2 서버(45.133.1.99:4444) 차단",
+      "executed_at": "2026-12-25T15:24:24.541282",
+      "status": "BLOCKED_SIMULATED"
+    }
+  ],
+  "isolated_containers": [],
+  "rejected_actions": [
+    {
+      "event_id": "EVT-2026-004",
+      "tool": "block_firewall_ip",
+      "args": {
+        "reason": "운영 서버(Production Single-Node Linux Server, Ubuntu 24.04 LTS, 노출 포트 22)를 대상으로 5분간 외부 IP(185.220.101.45)에서 root 및 ubuntu 계정 SSH 로그인 실패 184회(ssh_bruteforce, EVT-2026-004)가 탐지되어 방화벽 차단이 필요합니다.",
+        "ip_address": "185.220.101.45"
+      },
+      "reason": "사내 테스트 IP 여부 추가 확인 필요",
+      "rejected_at": "2026-12-25T15:20:14.468775"
+    },
+    {
+      "event_id": "EVT-2026-005",
+      "tool": "isolate_docker_container",
+      "args": {
+        "container_name": "meerkat-web-api",
+        "reason": "EVT-2026-005: 운영 컨테이너(meerkat-web-api) 내부 비인가 바이너리(/tmp/.hidden_beacon)가 알려진 C2 서버(45.133.1.99:4444)로 주기적 비콘 통신 시도"
+      },
+      "reason": "운영 서비스 중단 영향 확인 후 수동 격리 예정",
+      "rejected_at": "2026-12-25T15:24:40.839042"
+    }
+  ]
+}

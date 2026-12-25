@@ -1,0 +1,13 @@
+{
+  "event_id": "EVT-2026-003",
+  "timestamp": "2026-12-11T09:40:00+09:00",
+  "source": "NVD_MIRROR_FEED",
+  "event_type": "cve_advisory",
+  "cve_id": "CVE-2026-42019",
+  "affected_software": "Flask",
+  "affected_versions": "< 3.1.0",
+  "cvss_score": 8.2,
+  "title": "[재전송] Flask 세션 쿠키 서명 검증 우회 취약점",
+  "description": "동일 취약점에 대한 타 보안 피드의 중복 경보입니다.",
+  "remediation": "Flask 3.1.0 이상 버전으로 패키지 업그레이드"
+}

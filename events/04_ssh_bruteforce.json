@@ -1,0 +1,12 @@
+{
+  "event_id": "EVT-2026-004",
+  "timestamp": "2026-12-11T10:05:00+09:00",
+  "source": "AUTH_LOG_MONITOR",
+  "event_type": "security_alert",
+  "alert_category": "ssh_bruteforce",
+  "source_ip": "185.220.101.45",
+  "target_port": 22,
+  "failed_attempts": 184,
+  "window_minutes": 5,
+  "description": "5분간 외부 IP(185.220.101.45)에서 root 및 ubuntu 계정으로 SSH 로그인 실패 184회 탐지."
+}

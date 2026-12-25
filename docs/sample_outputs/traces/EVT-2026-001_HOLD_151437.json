@@ -1,0 +1,39 @@
+{
+  "event_id": "EVT-2026-001",
+  "executed_at": "2026-12-25T15:14:37.664152",
+  "model": "gemini-4-neon",
+  "pre_filtered": false,
+  "final_decision": "HOLD",
+  "input_event": {
+    "event_id": "EVT-2026-001",
+    "timestamp": "2026-12-11T09:00:00+09:00",
+    "source": "NVD_CVE_FEED",
+    "event_type": "cve_advisory",
+    "cve_id": "CVE-2026-41001",
+    "affected_software": "PHP",
+    "affected_versions": "8.1.0 - 8.3.12",
+    "cvss_score": 9.8,
+    "title": "PHP CGI 원격 코드 실행(RCE) 치명적 취약점",
+    "description": "특정 로케일 환경에서 PHP-CGI 인자 주입을 통해 인증 없이 원격 코드 실행이 가능합니다.",
+    "remediation": "PHP 8.3.13 이상으로 즉시 업데이트"
+  },
+  "tool_calls": [
+    {
+      "name": "read_infra_profile",
+      "args": {}
+    },
+    {
+      "name": "check_incident_history",
+      "args": {
+        "identifier": "CVE-2026-41001"
+      }
+    }
+  ],
+  "human_approvals": [],
+  "token_usage": {
+    "input_tokens": 7613,
+    "output_tokens": 641,
+    "total_tokens": 8254
+  },
+  "agent_summary": "**[판정: 보류 (HOLD)]**\n\n- **CVE-2026-41001** (CVSS 9.8)은 **PHP (8.1.0 - 8.3.12)**를 대상으로 하는 원격 코드 실행 취약점입니다.\n- 현재 운영 인프라 프로필(Python 3.13.0, Flask 3.0.3, SQLite 3.45.0, Docker 27.1.1, Ubuntu 24.04 LTS, AWS EC2)에는 PHP 스택이 존재하지 않으며, 보안 정책(`ignore_unmatched_stack: true`)에 따라 영향이 없는 경보로 분류됩니다.\n- 이에 따라 별도의 대응 보고서 생성이나 외부 조치 없이 조용히 보류(HOLD) 처리합니다."
+}
