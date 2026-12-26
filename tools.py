@@ -80,7 +80,7 @@ def save_triage_report(cve_id: str, title: str, markdown_content: str) -> str:
 
 @tool
 def block_firewall_ip(ip_address: str, reason: str) -> str:
-    """[고위험 외부 조치] 공격 의심 IP를 운영 방화벽에서 차단하고 장부에 기록합니다. 반드시 사용자 승인 후에만 실행되어야 합니다."""
+    """[고위험 외부 조치] 공격 의심 IP를 운영 방화벽에서 차단하고 장부에 기록합니다. 호출 시 프레임워크가 실행 직전 자동으로 일시정지하여 사용자 승인을 요청합니다."""
     ledger = _load_json(LEDGER_PATH)
     entry = {
         "ip_address": ip_address,
@@ -95,7 +95,7 @@ def block_firewall_ip(ip_address: str, reason: str) -> str:
 
 @tool
 def isolate_docker_container(container_name: str, reason: str) -> str:
-    """[고위험 외부 조치] 침해가 의심되는 Docker 컨테이너의 네트워크를 격리하고 장부에 기록합니다. 반드시 사용자 승인 후에만 실행되어야 합니다."""
+    """[고위험 외부 조치] 침해가 의심되는 Docker 컨테이너의 네트워크를 격리하고 장부에 기록합니다. 호출 시 프레임워크가 실행 직전 자동으로 일시정지하여 사용자 승인을 요청합니다."""
     ledger = _load_json(LEDGER_PATH)
     entry = {
         "container_name": container_name,
